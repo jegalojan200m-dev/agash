@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow3" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="url(#bgGrad3)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="480" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc" text-anchor="middle">
+    Asset Life-Cycle &amp; State Machine Transitions
+  </text>
+  <text x="480" y="68" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">
+    Enterprise hardware procurement, custody assignment, maintenance loops, and retirement
+  </text>
+
+  <!-- Node 1: Procurement / AVAILABLE -->
+  <g filter="url(#shadow3)">
+    <rect x="60" y="140" width="180" height="80" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+    <text x="150" y="172" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#34d399" text-anchor="middle">AVAILABLE</text>
+    <text x="150" y="195" font-family="system-ui, sans-serif" font-size="11" fill="#a7f3d0" text-anchor="middle">In Warehouse / Ready</text>
+  </g>
+
+  <!-- Arrow 1 -> 2: Assignment -->
+  <path d="M 240 180 L 370 180" stroke="#10b981" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="305" y="170" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">POST /assignments</text>
+
+  <!-- Node 2: ASSIGNED -->
+  <g filter="url(#shadow3)">
+    <rect x="380" y="140" width="180" height="80" rx="10" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+    <text x="470" y="172" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#60a5fa" text-anchor="middle">ASSIGNED</text>
+    <text x="470" y="195" font-family="system-ui, sans-serif" font-size="11" fill="#bfdbfe" text-anchor="middle">In Employee Custody</text>
+  </g>
+
+  <!-- Arrow 2 -> 3: Return Intake -->
+  <path d="M 560 180 L 690 180" stroke="#3b82f6" stroke-width="2"/>
+  <text x="625" y="170" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">POST /returns</text>
+
+  <!-- Node 3: Inspection / Intake -->
+  <g filter="url(#shadow3)">
+    <rect x="700" y="140" width="180" height="80" rx="10" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+    <text x="790" y="172" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#a5b4fc" text-anchor="middle">INTAKE INSPECT</text>
+    <text x="790" y="195" font-family="system-ui, sans-serif" font-size="11" fill="#c7d2fe" text-anchor="middle">Condition Assessment</text>
+  </g>
+
+  <!-- Branch 1: Condition GOOD/FAIR -> Loop back to AVAILABLE -->
+  <path d="M 790 140 L 790 90 L 150 90 L 150 140" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
+  <text x="470" y="82" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">Condition: NEW / GOOD / FAIR ➔ Restored to AVAILABLE</text>
+
+  <!-- Branch 2: Condition DAMAGED -> UNDER_REPAIR -->
+  <path d="M 790 220 L 790 320 L 560 320" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="700" y="312" font-family="system-ui, sans-serif" font-size="11" fill="#fbbf24">Condition: DAMAGED</text>
+
+  <!-- Node 4: UNDER_REPAIR -->
+  <g filter="url(#shadow3)">
+    <rect x="380" y="280" width="180" height="80" rx="10" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+    <text x="470" y="312" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">UNDER_REPAIR</text>
+    <text x="470" y="335" font-family="system-ui, sans-serif" font-size="11" fill="#fde68a" text-anchor="middle">Service / Hardware Fix</text>
+  </g>
+
+  <!-- Repaired -> AVAILABLE -->
+  <path d="M 380 320 L 150 320 L 150 220" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
+  <text x="250" y="312" font-family="system-ui, sans-serif" font-size="11" fill="#34d399">Repaired ➔ AVAILABLE</text>
+
+  <!-- Node 5: RETIRED -->
+  <g filter="url(#shadow3)">
+    <rect x="380" y="420" width="180" height="70" rx="10" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="470" y="450" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#cbd5e1" text-anchor="middle">RETIRED</text>
+    <text x="470" y="470" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">End of Life / Decommissioned</text>
+  </g>
+
+  <!-- Node 6: LOST -->
+  <g filter="url(#shadow3)">
+    <rect x="700" y="420" width="180" height="70" rx="10" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+    <text x="790" y="450" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fca5a5" text-anchor="middle">LOST / STOLEN</text>
+    <text x="790" y="470" font-family="system-ui, sans-serif" font-size="11" fill="#fecaca" text-anchor="middle">Insurance / Write-off</text>
+  </g>
+
+  <path d="M 470 360 L 470 420" stroke="#64748b" stroke-width="2" stroke-dasharray="2"/>
+  <path d="M 790 320 L 790 420" stroke="#ef4444" stroke-width="2" stroke-dasharray="2"/>
+</svg>

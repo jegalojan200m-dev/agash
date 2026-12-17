@@ -1,0 +1,1730 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication successful"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "summary": "Authenticate user and return JWT tokens",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refreshToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tokens refreshed"
+          },
+          "401": {
+            "description": "Invalid refresh token"
+          }
+        },
+        "summary": "Refresh access token with refresh token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_getProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Profile retrieved"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get current authenticated user profile",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/roles": {
+      "get": {
+        "operationId": "RolesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of roles"
+          }
+        },
+        "summary": "List all system roles",
+        "tags": [
+          "Roles"
+        ]
+      },
+      "post": {
+        "operationId": "RolesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Role created"
+          }
+        },
+        "summary": "Create a new role",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/roles/{id}": {
+      "get": {
+        "operationId": "RolesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role details"
+          }
+        },
+        "summary": "Get role details by ID",
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "UsersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of users"
+          }
+        },
+        "summary": "List all system users",
+        "tags": [
+          "Users"
+        ]
+      },
+      "post": {
+        "operationId": "UsersController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created"
+          }
+        },
+        "summary": "Register a new user",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "operationId": "UsersController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details"
+          }
+        },
+        "summary": "Get single user by ID",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UsersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User updated"
+          }
+        },
+        "summary": "Update user details",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/employees": {
+      "get": {
+        "operationId": "EmployeesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by employee code, name or email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "department",
+            "required": false,
+            "in": "query",
+            "description": "Filter by department",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Field to sort by",
+            "schema": {
+              "default": "employeeCode",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "description": "Sort direction",
+            "schema": {
+              "default": "asc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated employee list"
+          }
+        },
+        "summary": "List and search employees with pagination and filters",
+        "tags": [
+          "Employees"
+        ]
+      },
+      "post": {
+        "operationId": "EmployeesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEmployeeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Employee created"
+          },
+          "409": {
+            "description": "Employee code or email already exists"
+          }
+        },
+        "summary": "Register a new employee (Admin only)",
+        "tags": [
+          "Employees"
+        ]
+      }
+    },
+    "/employees/profile/me": {
+      "get": {
+        "operationId": "EmployeesController_getMyProfile",
+        "parameters": [
+          {
+            "name": "email",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee profile"
+          }
+        },
+        "summary": "Get current logged-in employee profile and assigned assets",
+        "tags": [
+          "Employees"
+        ]
+      }
+    },
+    "/employees/{id}": {
+      "get": {
+        "operationId": "EmployeesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employee details"
+          },
+          "404": {
+            "description": "Employee not found"
+          }
+        },
+        "summary": "Get employee details with assigned assets",
+        "tags": [
+          "Employees"
+        ]
+      },
+      "patch": {
+        "operationId": "EmployeesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEmployeeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Employee updated"
+          },
+          "404": {
+            "description": "Employee not found"
+          }
+        },
+        "summary": "Update employee record (Admin only)",
+        "tags": [
+          "Employees"
+        ]
+      }
+    },
+    "/categories": {
+      "get": {
+        "operationId": "CategoriesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of categories"
+          }
+        },
+        "summary": "List all asset categories",
+        "tags": [
+          "Categories"
+        ]
+      },
+      "post": {
+        "operationId": "CategoriesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Category created"
+          },
+          "409": {
+            "description": "Category already exists"
+          }
+        },
+        "summary": "Create an asset category (Admin only)",
+        "tags": [
+          "Categories"
+        ]
+      }
+    },
+    "/categories/{id}": {
+      "get": {
+        "operationId": "CategoriesController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category details"
+          },
+          "404": {
+            "description": "Category not found"
+          }
+        },
+        "summary": "Get category by ID",
+        "tags": [
+          "Categories"
+        ]
+      },
+      "patch": {
+        "operationId": "CategoriesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Category updated"
+          }
+        },
+        "summary": "Update an asset category (Admin only)",
+        "tags": [
+          "Categories"
+        ]
+      },
+      "put": {
+        "operationId": "CategoriesController_updatePut",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Category updated"
+          }
+        },
+        "summary": "Update an asset category (Admin only)",
+        "tags": [
+          "Categories"
+        ]
+      }
+    },
+    "/assets": {
+      "get": {
+        "operationId": "AssetsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by asset status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AVAILABLE",
+                "ASSIGNED",
+                "DAMAGED",
+                "UNDER_REPAIR",
+                "LOST",
+                "RETIRED"
+              ]
+            }
+          },
+          {
+            "name": "condition",
+            "required": false,
+            "in": "query",
+            "description": "Filter by asset condition",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "GOOD",
+                "FAIR",
+                "DAMAGED"
+              ]
+            }
+          },
+          {
+            "name": "categoryId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by category UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by assetCode, name, brand, model or serial number",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Field to sort by",
+            "schema": {
+              "default": "createdAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "employeeEmail",
+            "required": false,
+            "in": "query",
+            "description": "Filter assets assigned to employee email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employeeId",
+            "required": false,
+            "in": "query",
+            "description": "Filter assets assigned to employee UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated assets list"
+          }
+        },
+        "summary": "List assets with pagination, search and filters",
+        "tags": [
+          "Assets"
+        ]
+      },
+      "post": {
+        "operationId": "AssetsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAssetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Asset created"
+          },
+          "409": {
+            "description": "Asset code or serial number already exists"
+          }
+        },
+        "summary": "Register a new asset (Admin only)",
+        "tags": [
+          "Assets"
+        ]
+      }
+    },
+    "/assets/{id}": {
+      "get": {
+        "operationId": "AssetsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Asset details"
+          },
+          "404": {
+            "description": "Asset not found"
+          }
+        },
+        "summary": "Get a single asset with category and current assignment",
+        "tags": [
+          "Assets"
+        ]
+      },
+      "patch": {
+        "operationId": "AssetsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAssetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Asset updated"
+          },
+          "404": {
+            "description": "Asset not found"
+          }
+        },
+        "summary": "Update editable asset fields and status (Admin only)",
+        "tags": [
+          "Assets"
+        ]
+      }
+    },
+    "/assets/{id}/history": {
+      "get": {
+        "operationId": "AssetsController_getHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Asset history records"
+          },
+          "404": {
+            "description": "Asset not found"
+          }
+        },
+        "summary": "Return chronological asset history timeline",
+        "tags": [
+          "Assets"
+        ]
+      }
+    },
+    "/assignments": {
+      "get": {
+        "operationId": "AssignmentsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by assignment status (ACTIVE or RETURNED)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "RETURNED"
+              ]
+            }
+          },
+          {
+            "name": "assetId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by asset UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employeeId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by employee UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by employee code, name or asset code",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of assignments"
+          }
+        },
+        "summary": "List active and past asset assignments",
+        "tags": [
+          "Assignments"
+        ]
+      },
+      "post": {
+        "operationId": "AssignmentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAssignmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Asset assigned successfully"
+          },
+          "400": {
+            "description": "Invalid payload or employee inactive"
+          },
+          "404": {
+            "description": "Asset or employee not found"
+          },
+          "409": {
+            "description": "Asset is not available for assignment"
+          }
+        },
+        "summary": "Assign an available asset to an active employee",
+        "tags": [
+          "Assignments"
+        ]
+      }
+    },
+    "/assignments/{id}": {
+      "get": {
+        "operationId": "AssignmentsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assignment details"
+          },
+          "404": {
+            "description": "Assignment not found"
+          }
+        },
+        "summary": "Get single assignment by ID",
+        "tags": [
+          "Assignments"
+        ]
+      }
+    },
+    "/returns": {
+      "post": {
+        "operationId": "ReturnsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReturnDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Asset returned successfully"
+          },
+          "400": {
+            "description": "Assignment already returned or invalid condition"
+          },
+          "404": {
+            "description": "Assignment not found"
+          }
+        },
+        "summary": "Process an asset return from an active assignment",
+        "tags": [
+          "Returns"
+        ]
+      }
+    },
+    "/asset-history": {
+      "get": {
+        "operationId": "AssetHistoryController_findAll",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audit history records"
+          }
+        },
+        "summary": "List audit timeline of asset events",
+        "tags": [
+          "Asset History"
+        ]
+      }
+    },
+    "/asset-history/{assetId}": {
+      "get": {
+        "operationId": "AssetHistoryController_findByAsset",
+        "parameters": [
+          {
+            "name": "assetId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Asset audit timeline"
+          }
+        },
+        "summary": "Get history timeline for a specific asset",
+        "tags": [
+          "Asset History"
+        ]
+      }
+    },
+    "/dashboard/summary": {
+      "get": {
+        "operationId": "DashboardController_getSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Dashboard summary data"
+          }
+        },
+        "summary": "Get aggregated dashboard counts, categories, and recent activity",
+        "tags": [
+          "Dashboard"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service health status"
+          }
+        },
+        "summary": "Check API and database health state",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/asset-requests": {
+      "post": {
+        "operationId": "AssetRequestsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAssetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Request or ticket created successfully"
+          }
+        },
+        "summary": "Submit an asset request or report damaged/lost asset",
+        "tags": [
+          "Asset Requests & Tickets"
+        ]
+      },
+      "get": {
+        "operationId": "AssetRequestsController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List all asset requests and incident tickets (Admin / Asset Manager)",
+        "tags": [
+          "Asset Requests & Tickets"
+        ]
+      }
+    },
+    "/asset-requests/my-requests": {
+      "get": {
+        "operationId": "AssetRequestsController_findMyRequests",
+        "parameters": [
+          {
+            "name": "email",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List requests and incident tickets for the logged-in employee",
+        "tags": [
+          "Asset Requests & Tickets"
+        ]
+      }
+    },
+    "/asset-requests/{id}/resolve": {
+      "patch": {
+        "operationId": "AssetRequestsController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Resolve/approve an asset request or incident ticket",
+        "tags": [
+          "Asset Requests & Tickets"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "AssetFlow API",
+    "description": "Employee Asset & Inventory Management System REST API",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": ""
+    },
+    {
+      "name": "Auth",
+      "description": ""
+    },
+    {
+      "name": "Dashboard",
+      "description": ""
+    },
+    {
+      "name": "Assets",
+      "description": ""
+    },
+    {
+      "name": "Assignments",
+      "description": ""
+    },
+    {
+      "name": "Returns",
+      "description": ""
+    },
+    {
+      "name": "Categories",
+      "description": ""
+    },
+    {
+      "name": "Employees",
+      "description": ""
+    },
+    {
+      "name": "Asset History",
+      "description": ""
+    },
+    {
+      "name": "Users",
+      "description": ""
+    },
+    {
+      "name": "Roles",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@assetflow.local"
+          },
+          "password": {
+            "type": "string",
+            "example": "Admin123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "The refresh token"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "ADMIN",
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "example": "Administrator with full system privileges"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@assetflow.local"
+          },
+          "password": {
+            "type": "string",
+            "example": "Password123!"
+          },
+          "roleId": {
+            "type": "string",
+            "example": "<role-uuid>"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Admin"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "User"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "roleId"
+        ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "admin@assetflow.local"
+          },
+          "roleId": {
+            "type": "string",
+            "example": "<role-uuid>"
+          },
+          "status": {
+            "type": "string",
+            "example": "ACTIVE"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Admin"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "User"
+          },
+          "password": {
+            "type": "string",
+            "example": "NewPassword123!"
+          }
+        }
+      },
+      "CreateEmployeeDto": {
+        "type": "object",
+        "properties": {
+          "employeeCode": {
+            "type": "string",
+            "example": "EMP-001"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Sarah"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Connor"
+          },
+          "email": {
+            "type": "string",
+            "example": "sarah.connor@company.com"
+          },
+          "department": {
+            "type": "string",
+            "example": "Engineering"
+          },
+          "designation": {
+            "type": "string",
+            "example": "Senior Software Engineer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "default": "ACTIVE"
+          }
+        },
+        "required": [
+          "employeeCode",
+          "firstName",
+          "lastName",
+          "email",
+          "department",
+          "designation"
+        ]
+      },
+      "UpdateEmployeeDto": {
+        "type": "object",
+        "properties": {
+          "employeeCode": {
+            "type": "string",
+            "example": "EMP-001"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Sarah"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Connor"
+          },
+          "email": {
+            "type": "string",
+            "example": "sarah.connor@company.com"
+          },
+          "department": {
+            "type": "string",
+            "example": "Engineering"
+          },
+          "designation": {
+            "type": "string",
+            "example": "Senior Software Engineer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE"
+            ],
+            "default": "ACTIVE"
+          }
+        }
+      },
+      "CreateCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Laptop",
+            "description": "Name of the asset category"
+          },
+          "description": {
+            "type": "string",
+            "example": "Portable computing devices for staff"
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Laptop",
+            "description": "Name of the asset category"
+          },
+          "description": {
+            "type": "string",
+            "example": "Portable computing devices for staff"
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "default": true
+          }
+        }
+      },
+      "CreateAssetDto": {
+        "type": "object",
+        "properties": {
+          "assetCode": {
+            "type": "string",
+            "example": "LAP-0012",
+            "description": "Unique internal company asset code"
+          },
+          "name": {
+            "type": "string",
+            "example": "Dell Latitude 5450"
+          },
+          "serialNumber": {
+            "type": "string",
+            "example": "SN-5450-0012"
+          },
+          "brand": {
+            "type": "string",
+            "example": "Dell"
+          },
+          "model": {
+            "type": "string",
+            "example": "Latitude 5450"
+          },
+          "categoryId": {
+            "type": "string",
+            "example": "<category-uuid>",
+            "description": "Category UUID"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "ASSIGNED",
+              "DAMAGED",
+              "UNDER_REPAIR",
+              "LOST",
+              "RETIRED"
+            ],
+            "default": "AVAILABLE"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "GOOD",
+              "FAIR",
+              "DAMAGED"
+            ],
+            "default": "GOOD"
+          },
+          "purchaseDate": {
+            "type": "string",
+            "example": "2026-09-01"
+          },
+          "purchasePrice": {
+            "type": "number",
+            "example": 1250
+          },
+          "warrantyExpiryDate": {
+            "type": "string",
+            "example": "2029-09-01"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Issued from September procurement batch"
+          }
+        },
+        "required": [
+          "assetCode",
+          "name",
+          "categoryId"
+        ]
+      },
+      "UpdateAssetDto": {
+        "type": "object",
+        "properties": {
+          "assetCode": {
+            "type": "string",
+            "example": "LAP-0012",
+            "description": "Unique internal company asset code"
+          },
+          "name": {
+            "type": "string",
+            "example": "Dell Latitude 5450"
+          },
+          "serialNumber": {
+            "type": "string",
+            "example": "SN-5450-0012"
+          },
+          "brand": {
+            "type": "string",
+            "example": "Dell"
+          },
+          "model": {
+            "type": "string",
+            "example": "Latitude 5450"
+          },
+          "categoryId": {
+            "type": "string",
+            "example": "<category-uuid>",
+            "description": "Category UUID"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "ASSIGNED",
+              "DAMAGED",
+              "UNDER_REPAIR",
+              "LOST",
+              "RETIRED"
+            ],
+            "default": "AVAILABLE"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "GOOD",
+              "FAIR",
+              "DAMAGED"
+            ],
+            "default": "GOOD"
+          },
+          "purchaseDate": {
+            "type": "string",
+            "example": "2026-09-01"
+          },
+          "purchasePrice": {
+            "type": "number",
+            "example": 1250
+          },
+          "warrantyExpiryDate": {
+            "type": "string",
+            "example": "2029-09-01"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Issued from September procurement batch"
+          }
+        }
+      },
+      "CreateAssignmentDto": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "example": "<asset-uuid>",
+            "description": "UUID of the asset to assign"
+          },
+          "employeeId": {
+            "type": "string",
+            "example": "<employee-uuid>",
+            "description": "UUID of the recipient employee"
+          },
+          "assignedAt": {
+            "type": "string",
+            "example": "2026-09-26T10:45:00.000Z"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Primary work laptop for developer onboarding"
+          }
+        },
+        "required": [
+          "assetId",
+          "employeeId"
+        ]
+      },
+      "CreateReturnDto": {
+        "type": "object",
+        "properties": {
+          "assignmentId": {
+            "type": "string",
+            "example": "<assignment-uuid>",
+            "description": "UUID of the active assignment being returned"
+          },
+          "returnedAt": {
+            "type": "string",
+            "example": "2026-10-20T09:15:00.000Z"
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "GOOD",
+              "FAIR",
+              "DAMAGED"
+            ],
+            "example": "GOOD",
+            "description": "Condition of the asset upon return"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Returned during employee device upgrade"
+          }
+        },
+        "required": [
+          "assignmentId",
+          "condition"
+        ]
+      },
+      "CreateAssetRequestDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "NEW_ASSET",
+              "DAMAGED_REPORT",
+              "LOST_REPORT"
+            ],
+            "default": "NEW_ASSET"
+          },
+          "employeeId": {
+            "type": "string",
+            "example": "<employee-uuid>"
+          },
+          "employeeEmail": {
+            "type": "string",
+            "example": "agash@company.com"
+          },
+          "categoryId": {
+            "type": "string",
+            "example": "<category-uuid>",
+            "description": "Desired Category for NEW_ASSET"
+          },
+          "assetId": {
+            "type": "string",
+            "example": "<asset-uuid>",
+            "description": "Assigned Asset for DAMAGED or LOST report"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Need a second monitor for system architecture design"
+          }
+        },
+        "required": [
+          "type",
+          "reason"
+        ]
+      },
+      "ResolveRequestDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT",
+              "MARK_DAMAGED",
+              "MARK_LOST",
+              "SEND_REPAIR",
+              "CLOSE"
+            ]
+          },
+          "replacementAssetId": {
+            "type": "string",
+            "example": "<asset-uuid>",
+            "description": "Available asset to assign as new or replacement"
+          },
+          "adminNotes": {
+            "type": "string",
+            "example": "Approved and allocated monitor from storage depot"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    }
+  }
+}
